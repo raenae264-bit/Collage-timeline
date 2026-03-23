@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfected Pink Heart | Our Story</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="petal-container" class="ambient-layer"></div>
+    <div id="dots-container" class="ambient-layer"></div>
+    
+    <div class="rose-heart-container">
+        <div class="rose-heart-bg"></div>
+    </div>
+    <div class="sketched-heart"></div>
+    <div class="heart-glow-mask"></div>
+    <div class="vignette-overlay"></div>
+
+    <main id="app" class="content-layer">
+        <section id="timeline-section" class="view-section active">
+            <header class="header-container">
+                <h1 class="main-title">Our Story</h1>
+                <p class="subtitle">Every dot is a memory. Click to explore.</p>
+            </header>
+            
+            <div class="timeline-wrapper">
+                <div class="timeline-container" id="timeline-container">
+                    </div>
+            </div>
+
+            <div class="couple-names">Raenae + Noora</div>
+        </section>
+
+        <section id="collage-section" class="view-section hidden">
+            <div class="collage-nav">
+                <button id="back-btn" class="back-btn">
+                    <span>←</span> Back to Story
+                </button>
+            </div>
+
+            <div class="collage-header">
+                <h4 id="collage-date" class="romantic-date">Date</h4>
+                <h2 id="collage-title" class="romantic-title">Title</h2>
+                <p id="collage-caption" class="romantic-caption">Caption</p>
+            </div>
+
+            <div class="upload-area" id="upload-area">
+                <div class="upload-content">
+                    <span class="upload-icon">♡</span>
+                    <p>Drag & drop images here to add to this memory</p>
+                    <p class="upload-subtext">(Maximum 10 images per date)</p>
+                    <input type="file" id="file-input" multiple accept="image/*" class="file-input">
+                    <label for="file-input" class="upload-btn">Browse Files</label>
+                </div>
+            </div>
+
+            <div class="collage-grid" id="collage-grid"></div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>

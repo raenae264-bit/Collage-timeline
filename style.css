@@ -1,0 +1,235 @@
+/* --- Base Variables & Setup --- */
+:root {
+    --primary: #f9a8d4;
+    --primary-dark: #f472b6;
+    --bg-dark: #000000;
+    
+    --font-display: 'Cinzel', serif;
+    --font-script: 'Great Vibes', cursive;
+    --font-serif: 'Lora', serif;
+    --font-sans: 'Inter', sans-serif;
+
+    /* Exact variables from your reference file */
+    --primary-glow: #f9a8d4;
+    --rose-soft: #300518;
+    --rose-light: #fbcfe8;
+    --heart-svg: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500"><path d="M250,110 C200,40 100,50 70,140 C40,230 110,340 250,450 C390,340 470,230 440,130 C410,30 310,40 250,110" /></svg>');
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--primary);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* --- EXACT REFERENCE HEART CSS --- */
+.ambient-layer {
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 10; overflow: hidden;
+}
+
+.rose-heart-container {
+    position: fixed; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 140vh; height: 140vh; z-index: 0;
+    pointer-events: none; opacity: 0.45;
+}
+
+.rose-heart-bg {
+    position: relative; width: 100%; height: 100%;
+    background: radial-gradient(circle, var(--rose-soft) 20%, transparent 85%);
+    mask-image: var(--heart-svg); -webkit-mask-image: var(--heart-svg);
+    mask-size: contain; -webkit-mask-size: contain;
+    mask-repeat: no-repeat; -webkit-mask-repeat: no-repeat;
+    mask-position: center; -webkit-mask-position: center;
+}
+
+.sketched-heart {
+    position: fixed; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120vh; height: 120vh; z-index: 5;
+    pointer-events: none;
+    border: 1.5px solid rgba(249, 168, 212, 0.25);
+    mask-image: var(--heart-svg); -webkit-mask-image: var(--heart-svg);
+    mask-size: contain; -webkit-mask-size: contain;
+    mask-repeat: no-repeat; -webkit-mask-repeat: no-repeat;
+    mask-position: center; -webkit-mask-position: center;
+}
+
+.heart-glow-mask {
+    position: fixed; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100vw; height: 100vh;
+    background: radial-gradient(circle, rgba(249, 168, 212, 0.2) 0%, transparent 70%);
+    mask-image: var(--heart-svg); -webkit-mask-image: var(--heart-svg);
+    mask-size: 140vh; -webkit-mask-size: 140vh;
+    mask-repeat: no-repeat; -webkit-mask-repeat: no-repeat;
+    mask-position: center; -webkit-mask-position: center;
+    filter: blur(80px); z-index: 1; pointer-events: none;
+}
+
+.vignette-overlay {
+    position: fixed; inset: 0;
+    background: radial-gradient(circle, transparent 20%, #000 120%);
+    z-index: 2; pointer-events: none;
+}
+
+/* --- Layout & Sections --- */
+.content-layer { position: relative; z-index: 20; } 
+
+.view-section {
+    opacity: 0; visibility: hidden; position: absolute; top: 0; left: 0; right: 0;
+    transition: opacity 0.7s ease, visibility 0.7s ease; padding: 40px 20px; min-height: 100vh;
+}
+
+.view-section.active { opacity: 1; visibility: visible; position: relative; }
+.hidden { display: none !important; }
+
+/* --- Timeline View --- */
+.header-container { text-align: center; margin-top: 10vh; margin-bottom: 80px; }
+
+.main-title {
+    font-family: var(--font-display); font-size: 4.5rem; color: var(--primary);
+    letter-spacing: 0.25em; text-transform: uppercase;
+    text-shadow: 0 0 20px rgba(249, 168, 212, 0.4); margin-bottom: 10px;
+}
+
+.subtitle {
+    font-family: var(--font-sans); font-size: 1rem; font-weight: 300;
+    color: rgba(249, 168, 212, 0.8); letter-spacing: 2px;
+}
+
+.timeline-wrapper {
+    width: 100%; max-width: 1000px; margin: 0 auto; overflow-x: auto; padding: 80px 0;
+    scrollbar-width: none; 
+}
+.timeline-wrapper::-webkit-scrollbar { display: none; }
+
+.timeline-container {
+    display: flex; align-items: center; justify-content: center;
+    min-width: max-content; position: relative; padding: 0 40px;
+}
+
+.timeline-container::before {
+    content: ''; position: absolute; top: 50%; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(249, 168, 212, 0.2) 15%, rgba(249, 168, 212, 0.4) 50%, rgba(249, 168, 212, 0.2) 85%, transparent 100%);
+    transform: translateY(-50%); z-index: 0;
+}
+
+/* Updated Margin for more space between dots */
+.timeline-item {
+    position: relative; z-index: 10; margin: 0 150px;
+    display: flex; flex-direction: column; align-items: center; cursor: pointer;
+}
+
+.timeline-dot {
+    width: 12px; height: 12px; background-color: #ffffff; border-radius: 50%;
+    box-shadow: 0 0 15px var(--primary-glow), 0 0 30px rgba(249, 168, 212, 0.4);
+    transition: all 0.5s ease;
+}
+
+.timeline-item:hover .timeline-dot { transform: scale(1.5); }
+
+.timeline-date-label {
+    position: absolute; bottom: -40px; white-space: nowrap;
+    font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 0.2em;
+    color: rgba(249, 168, 212, 0.8); transition: color 0.3s ease; text-transform: uppercase;
+}
+
+/* Reduced hover title size and forced with !important */
+/* Easy-to-read hover title */
+.timeline-hover-title {
+    position: absolute; top: -50px; white-space: nowrap;
+    /* Changed to the clean, elegant font used for "Our Story" */
+    font-family: var(--font-display); 
+    font-size: 1.5rem !important; 
+    color: var(--primary);
+    opacity: 0; transform: translateY(10px); transition: all 0.5s ease; pointer-events: none;
+}
+
+.timeline-item:hover .timeline-hover-title { opacity: 1; transform: translateY(0); }
+.timeline-item:hover .timeline-date-label { color: #ffffff; }
+
+/* --- Collage View --- */
+#collage-section { max-width: 1000px; margin: 0 auto; }
+
+.back-btn {
+    background: transparent; border: none;
+    color: rgba(249, 168, 212, 0.6); padding: 10px 0; 
+    font-family: var(--font-sans); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.4em;
+    cursor: pointer; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px;
+}
+
+.back-btn:hover { color: var(--primary); transform: translateX(-5px); }
+
+.collage-header { text-align: center; margin-bottom: 50px; }
+
+.romantic-date {
+    font-family: var(--font-display); color: var(--primary);
+    font-size: 0.9rem; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 10px;
+}
+
+/* Reduced size of the collage titles and forced with !important */
+.romantic-title {
+    font-family: var(--font-script); font-size: 3.8rem !important; color: #ffffff;
+    margin-bottom: 15px; font-weight: normal;
+}
+
+.romantic-caption {
+    font-family: var(--font-serif); font-size: 1.1rem; color: rgba(249, 168, 212, 0.9);
+    font-style: italic; max-width: 700px; margin: 0 auto; line-height: 1.8;
+}
+
+/* --- Drag & Drop Upload --- */
+.upload-area {
+    border: 1px dashed rgba(249, 168, 212, 0.3); border-radius: 12px;
+    padding: 40px 20px; text-align: center; margin-bottom: 40px;
+    background: rgba(48, 5, 24, 0.3); transition: all 0.3s ease;
+}
+
+.upload-area.dragover { border-color: var(--primary); background: rgba(249, 168, 212, 0.1); transform: scale(1.02); }
+.upload-icon { font-size: 2rem; color: var(--primary); display: block; margin-bottom: 10px; }
+.upload-subtext { font-size: 0.85rem; color: rgba(255, 255, 255, 0.4); margin: 5px 0 15px 0; }
+.file-input { display: none; }
+.upload-btn {
+    background: transparent; border: 1px solid var(--primary);
+    color: var(--primary); padding: 8px 25px; border-radius: 25px;
+    cursor: pointer; font-size: 0.9rem; transition: all 0.3s ease; display: inline-block;
+}
+.upload-btn:hover { background: var(--primary); color: var(--bg-dark); }
+
+/* --- Collage Grid --- */
+.collage-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; grid-auto-rows: 300px; }
+.collage-item { width: 100%; height: 100%; border-radius: 8px; overflow: hidden; position: relative; border: 1px solid rgba(249, 168, 212, 0.2); transition: all 0.4s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+.collage-item:hover { transform: translateY(-5px); border-color: var(--primary); box-shadow: 0 15px 40px rgba(249, 168, 212, 0.2); z-index: 2; }
+.collage-item img { width: 100%; height: 100%; object-fit: cover; opacity: 0.9; transition: opacity 0.4s; }
+.collage-item:hover img { opacity: 1; }
+
+/* --- Couple Names at the Bottom --- */
+.couple-names {
+    position: absolute;
+    bottom: 5vh;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: rgba(249, 168, 212, 0.8);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .main-title { font-size: 3rem; }
+    .romantic-title { font-size: 2.8rem !important; }
+    .timeline-hover-title { font-size: 2rem !important; }
+    .timeline-container { justify-content: flex-start; padding-left: 50px; padding-right: 50px; }
+    .timeline-item { margin: 0 100px; }
+    .couple-names { font-size: 0.9rem; bottom: 3vh; }
+}
